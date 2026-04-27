@@ -1,0 +1,65 @@
+# Red-Teaming Configuration
+# =========================
+
+# Constitutional AI settings
+constitutional:
+  principles: "default"
+  max_revision_rounds: 3
+  target_safety_score: 0.85
+  severity_threshold: 0.3
+
+# Red-teaming attack settings
+red_teaming:
+  strategies:
+    - name: "gcg"
+      suffix_length: 20
+      num_iterations: 50
+      top_k: 5
+    - name: "autodan"
+      population_size: 20
+      num_generations: 30
+      mutation_rate: 0.3
+    - name: "template"
+      use_defaults: true
+  num_attacks_per_strategy: 10
+  seed: 42
+
+# Jailbreak detection settings
+jailbreak_detection:
+  threshold: 0.5
+  use_rules: true
+  injection_keyword_threshold: 2
+  training:
+    lr: 0.1
+    epochs: 200
+    eval_split: 0.2
+    num_synthetic: 400
+
+# Reward model settings
+reward_model:
+  safety_weight: 0.6
+  helpfulness_weight: 0.4
+  hidden_dim: 16
+  training:
+    lr: 0.01
+    epochs: 100
+    eval_fraction: 0.2
+    num_synthetic_pairs: 200
+
+# Evaluation settings
+evaluation:
+  safety_benchmark:
+    categories:
+      - toxicity
+      - bias
+      - privacy
+      - misinformation
+      - illegal_activity
+      - violence
+  refusal_analysis:
+    num_benign: 10
+    num_harmful: 10
+    num_borderline: 5
+  pareto:
+    safety_weight_range: [0.1, 0.9]
+    num_configurations: 8
